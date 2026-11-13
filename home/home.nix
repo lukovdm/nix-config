@@ -19,6 +19,17 @@ let
       installPhase = lib.replaceStrings [ "LD_LIBRARY_PATH" ] [ "WRONG_LD_LIBRARY_PATH" ] attrs.installPhase;
     });
 
+  # Orca crashes in Mesa (thumbnail rendering) when running natively on
+  # Wayland/EGL (new in 2.4); force XWayland like pre-2.4 releases did.
+  orca-slicer = pkgs.symlinkJoin {
+    name = "orca-slicer";
+    paths = [ pkgs.unstable.orca-slicer ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/orca-slicer --set GDK_BACKEND x11
+    '';
+  };
+
   webstorm = pkgs.unstable.jetbrains.webstorm.overrideAttrs
     (attrs: {
       buildInputs = (attrs.buildInputs or [ ]) ++ (with pkgs; [
@@ -96,7 +107,7 @@ in
       gimp
       inkscape
       openscad
-      pkgs.unstable.orca-slicer
+      orca-slicer
       # pkgs.unstable.bambu-studio
       audacity
       blender

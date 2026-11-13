@@ -11,6 +11,8 @@
 
   networking.firewall.checkReversePath = "loose";
 
-  networking.nameservers = [ "100.100.100.100" "8.8.8.8" "1.1.1.1" ];
-  networking.search = [ "lukovdm.github.beta.tailscale.net" ];
+  # systemd-resolved lets Tailscale add split DNS for tailnet names
+  # instead of overwriting /etc/resolv.conf
+  services.resolved.enable = true;
+  services.resolved.settings.Resolve.FallbackDNS = [ "8.8.8.8" "1.1.1.1" ];
 }
