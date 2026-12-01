@@ -96,6 +96,7 @@
       "spotify"
       "obsidian"
       "zotero"
+      "tailscale-app" # standalone app; approve its network extension on first run
 
       # Chat
       "signal"
