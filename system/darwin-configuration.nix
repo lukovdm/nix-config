@@ -159,6 +159,10 @@
     };
 
     # Desktop & Dock → Windows
+    # Turns off "Displays have separate Spaces": one desktop spans every
+    # screen, so Option+N switches all screens together. Needs a logout.
+    spaces.spans-displays = true;
+
     WindowManager = {
       HideDesktop = true; # hide desktop icons
       EnableTiledWindowMargins = false;
