@@ -1,5 +1,9 @@
 { config, pkgs, inputs, ... }:
 {
+  imports = [
+    ./modules/stats.nix
+  ];
+
   system.stateVersion = 6;
 
   # Needed by options that act on a user (homebrew, system.defaults).
@@ -99,7 +103,6 @@
       "obsidian"
       "zotero"
       "tailscale-app" # standalone app; approve its network extension on first run
-      "stats" # CPU/RAM/network in the menu bar; pick modules in its settings
 
       # Chat
       "signal"
