@@ -118,5 +118,7 @@
     finder.AppleShowAllExtensions = true;
     finder.FXPreferredViewStyle = "Nlsv";
     NSGlobalDomain.AppleShowAllExtensions = true;
+    # Disable "natural" scrolling (trackpad and mouse share this setting).
+    NSGlobalDomain."com.apple.swipescrolldirection" = false;
   };
 }
