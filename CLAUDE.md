@@ -1,6 +1,6 @@
 # NixOS Configuration
 
-Luko's personal NixOS flake for two machines.
+Luko's personal Nix flake: two NixOS machines and one Mac (nix-darwin).
 
 ## Machines
 
@@ -8,8 +8,13 @@ Luko's personal NixOS flake for two machines.
 |----------|------|--------------------|
 | `barium` | Desktop (KDE Plasma 6) | `system/desktop-configuration.nix` |
 | `krypton` | Home server | `system/server-configuration.nix` |
+| `argon` | MacBook Air M5 (nix-darwin, aarch64-darwin) | `system/darwin-configuration.nix` |
 
-Both use `system/modules/common.nix` for shared settings (locale, user, SSH, nix GC, etc.).
+barium and krypton use `system/modules/common.nix` for shared settings (locale, user, SSH, nix GC, etc.).
+
+Home-manager: `home/common.nix` holds what barium and argon share (fish, git, CLI tools); `home/home.nix` is barium's entry point, `home/darwin.nix` argon's.
+
+On argon, GUI apps are Homebrew casks (`homebrew.casks`), with Homebrew installed and its taps pinned by `nix-homebrew`; CLI tools come from nixpkgs. Nix itself is managed by nix-darwin (`nix.enable = true`, `nix.package = pkgs.lix`, weekly GC), having taken over from the Lix installer: don't use `/nix/lix-installer repair`/uninstall; recover with `darwin-rebuild switch` or `--rollback`.
 
 ## Repository structure
 
@@ -18,9 +23,11 @@ flake.nix                        # inputs + outputs wiring
 outputs/
   system-conf.nix                # nixosConfigurations for barium & krypton
   home-conf.nix                  # home-manager configs
+  darwin-conf.nix                # darwinConfigurations for argon
 system/
   desktop-configuration.nix      # barium: display, audio, steam, 1password …
   server-configuration.nix       # krypton: media, borg server, VPN …
+  darwin-configuration.nix       # argon: homebrew casks, macOS defaults
   modules/
     common.nix                   # shared: user luko, locale, openssh, nix settings
     backup.nix                   # barium: borgbackup client (backs up to krypton)
@@ -49,6 +56,11 @@ On the machine itself:
 ```bash
 sudo nixos-rebuild switch --flake .#barium     # on barium
 sudo nixos-rebuild switch --flake .#krypton    # on krypton
+```
+
+On argon:
+```bash
+sudo darwin-rebuild switch --flake .#argon
 ```
 
 Build and deploy to krypton from barium:

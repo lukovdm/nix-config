@@ -1,28 +1,9 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 {
   imports = [
-    ./fish
     # Desktop environment
     ./kde
   ];
-
-  programs.fzf = {
-    enable = true;
-    enableFishIntegration = true;
-  };
-
-  programs.git = {
-    enable = true;
-    settings = {
-      user.name = "Luko van der Maas";
-      user.email = "me@luko.dev";
-      init.defaultBranch = "main";
-    };
-  };
-
-  programs.gh = {
-    enable = true;
-  };
 
   programs.firefox = {
     enable = true;
@@ -52,22 +33,31 @@
     style.name = "breeze";
   };
 
+  home.packages = with pkgs; [ nixd nixfmt ];
+
   programs.vscode = {
     enable = true;
     package = pkgs.unstable.vscode;
-  };
-
-  programs.htop = {
-    enable = true;
-  };
-
-  programs.direnv = {
-    enable = true;
-    nix-direnv.enable = true;
-  };
-
-  programs.nix-index = {
-    enable = true;
-    enableFishIntegration = true;
+    profiles.default = {
+      extensions = [ pkgs.vscode-extensions.jnoortheen.nix-ide ];
+      userSettings = {
+        "nix.enableLanguageServer" = true;
+        "nix.serverPath" = "nixd";
+        "nix.serverSettings".nixd =
+          let
+            # This flake's store copy as of the last rebuild; narHash makes the
+            # reference locked so nixd's pure evaluation accepts it.
+            flake = ''(builtins.getFlake "path:${inputs.self.outPath}?narHash=${inputs.self.narHash}")'';
+            barium = "${flake}.nixosConfigurations.barium";
+          in
+          {
+            formatting.command = [ "nixfmt" ];
+            options = {
+              nixos.expr = "${barium}.options";
+              home-manager.expr = "${barium}.options.home-manager.users.type.getSubOptions []";
+            };
+          };
+      };
+    };
   };
 }

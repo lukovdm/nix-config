@@ -8,7 +8,7 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     fish-bobthefish-theme = {
-      url = github:gvolpe/theme-bobthefish;
+      url = "github:gvolpe/theme-bobthefish";
       flake = false;
     };
 
@@ -46,14 +46,37 @@
       url = "github:nix-community/stylix/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # macOS (argon). The -darwin branch only advances once the Darwin
+    # binaries are built, unlike nixos-* which is gated on Linux tests.
+    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
+
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
+
+    nix-homebrew.url = "github:zhaofengli/nix-homebrew";
+
+    homebrew-core = {
+      url = "github:homebrew/homebrew-core";
+      flake = false;
+    };
+
+    homebrew-cask = {
+      url = "github:homebrew/homebrew-cask";
+      flake = false;
+    };
   };
 
   outputs = inputs:
     let
       system = "x86_64-linux";
+      # Takes the platform from the package set it is applied to, so the same
+      # overlay works for the NixOS hosts and for argon (aarch64-darwin).
       overlay-unstable = final: prev: {
         unstable = import inputs.nixpkgs-unstable {
-          inherit system;
+          system = prev.stdenv.hostPlatform.system;
           config.allowUnfree = true;
           # Matched by name, not "<name>-<version>": broadcom-sta carries the
           # kernel release in its version, so a pinned entry breaks at every
@@ -74,6 +97,12 @@
       nixosConfigurations = (
         import ./outputs/system-conf.nix {
           inherit inputs system overlay-unstable;
+        }
+      );
+
+      darwinConfigurations = (
+        import ./outputs/darwin-conf.nix {
+          inherit inputs overlay-unstable;
         }
       );
     };

@@ -62,6 +62,7 @@ let
 in
 {
   imports = [
+    ./common.nix
     ./programs
     ./services
   ];
@@ -71,15 +72,10 @@ in
   # nixpkgs.config.android_sdk.accept_license = true;  # set at system level
 
   home = {
-    username = "luko";
     homeDirectory = "/home/luko";
 
     # Home manager version
     stateVersion = "21.11";
-
-    sessionVariables = {
-      EDITOR = "vim";
-    };
 
     # Install home packages
     packages = with pkgs; [
@@ -91,7 +87,6 @@ in
       tor-browser
       zen-browser
       betaflight-configurator
-      ffmpeg
       moonlight-qt
 
       # Socials
@@ -124,25 +119,10 @@ in
       pycharm
       webstorm
       clion
-      nodejs # includes npm
       tex
       autokey
       pkgs.unstable.netlogo
-      github-copilot-cli
-      unstable.claude-code
       android-studio
-      python3
-
-      # Terminal stuff
-      fishPlugins.pisces
-      fishPlugins.foreign-env
-      any-nix-shell
-      fzf
-      eza
-      prettyping
     ];
   };
-
-  # Let Home Manager install and manage itself.
-  programs.home-manager.enable = true;
 }

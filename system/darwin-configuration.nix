@@ -1,0 +1,119 @@
+{ config, pkgs, inputs, ... }:
+{
+  system.stateVersion = 6;
+
+  # Needed by options that act on a user (homebrew, system.defaults).
+  system.primaryUser = "luko";
+
+  users.users.luko.home = "/Users/luko";
+
+  networking.hostName = "argon";
+  networking.computerName = "argon";
+  networking.localHostName = "argon";
+
+  # nix-darwin owns the nix daemon and /etc/nix/nix.conf (taken over from the
+  # Lix installer, so `lix-installer repair`/uninstall no longer apply).
+  nix = {
+    enable = true;
+    package = pkgs.lix;
+
+    settings = {
+      experimental-features = [ "nix-command" "flakes" ];
+      trusted-users = [ "@admin" ];
+
+      # Avoid unwanted garbage collection when using nix-direnv
+      keep-outputs = true;
+      keep-derivations = true;
+    };
+
+    # `nix shell nixpkgs#…` and `<nixpkgs>` use the pinned nixpkgs.
+    registry.nixpkgs.flake = inputs.nixpkgs-darwin;
+    nixPath = [ "nixpkgs=${inputs.nixpkgs-darwin}" ];
+
+    gc = {
+      automatic = true;
+      interval = { Weekday = 0; Hour = 3; Minute = 0; };
+      options = "--delete-older-than 30d";
+    };
+
+    # Not settings.auto-optimise-store: that can corrupt the store on macOS.
+    optimise.automatic = true;
+
+    extraOptions = ''
+      min-free = ${toString (100 * 1024 * 1024)}
+      max-free = ${toString (1024 * 1024 * 1024)}
+    '';
+  };
+
+  security.pam.services.sudo_local.touchIdAuth = true;
+
+  # Puts fish in /etc/shells; switch to it once with
+  #   chsh -s /run/current-system/sw/bin/fish
+  programs.fish.enable = true;
+
+  environment.systemPackages = with pkgs; [
+    vim
+    git
+  ];
+
+  fonts.packages = with pkgs; [
+    nerd-fonts.fira-code
+  ];
+
+  # Homebrew itself, installed and pinned by Nix.
+  nix-homebrew = {
+    enable = true;
+    user = "luko";
+    taps = {
+      "homebrew/homebrew-core" = inputs.homebrew-core;
+      "homebrew/homebrew-cask" = inputs.homebrew-cask;
+    };
+    # Taps come from flake inputs; `brew tap` won't work, add an input instead.
+    mutableTaps = false;
+  };
+
+  # What Homebrew installs. GUI apps go here; CLI tools come from nixpkgs.
+  homebrew = {
+    enable = true;
+    taps = builtins.attrNames config.nix-homebrew.taps;
+
+    onActivation = {
+      # Uninstall Homebrew formulae/casks that are not listed below. Only
+      # touches things Homebrew installed, never drag-and-drop apps.
+      cleanup = "uninstall";
+      autoUpdate = false; # taps are pinned by flake.lock
+      upgrade = true;
+    };
+
+    # Apps already in /Applications are adopted by `brew bundle` rather than
+    # reinstalled (all of these are auto_updates casks, so the version on
+    # disk does not need to match the cask's).
+    casks = [
+      "1password"
+      "claude"
+      "visual-studio-code"
+      "zen"
+      "spotify"
+      "obsidian"
+
+      # Chat
+      "signal"
+      "slack"
+      "mattermost"
+      "zulip"
+    ];
+
+    brews = [ ];
+
+    # Mac App Store apps, by id (`mas search <name>`). Needs a signed-in App
+    # Store account.
+    masApps = { };
+  };
+
+  system.defaults = {
+    dock.autohide = true;
+    finder.AppleShowAllExtensions = true;
+    finder.FXPreferredViewStyle = "Nlsv";
+    NSGlobalDomain.AppleShowAllExtensions = true;
+  };
+}
