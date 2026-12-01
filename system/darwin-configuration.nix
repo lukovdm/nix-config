@@ -99,6 +99,7 @@
       "obsidian"
       "zotero"
       "tailscale-app" # standalone app; approve its network extension on first run
+      "stats" # CPU/RAM/network in the menu bar; pick modules in its settings
 
       # Chat
       "signal"
