@@ -59,6 +59,12 @@
 
         "nix.enableLanguageServer" = true;
         "nix.serverPath" = "nixd";
+        # nixd answers go-to-definition on strings/keywords/attr names with an
+        # "unknown node type" error; nix-ide would surface each one.
+        "nix.hiddenLanguageServerErrors" = [
+          "textDocument/definition"
+          "textDocument/documentSymbol"
+        ];
         "nix.serverSettings".nixd.formatting.command = [ "nixfmt" ];
       };
     };
