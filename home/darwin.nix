@@ -26,7 +26,7 @@
       # Same fonts stylix sets on barium; the terminal and other monospace
       # UI fall back to editor.fontFamily.
       "editor.fontFamily" = "FiraCode Nerd Font";
-      "editor.fontSize" = 14;
+      "editor.fontSize" = 12;
       "chat.editor.fontFamily" = "FiraCode Nerd Font";
       "scm.inputFontFamily" = "FiraCode Nerd Font";
       "debug.console.fontFamily" = "FiraCode Nerd Font";
