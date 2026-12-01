@@ -117,7 +117,7 @@
     dock.autohide = true;
     dock.show-recents = false;
     dock.mru-spaces = false;
-    dock.scoll-to-open = true;
+    dock.scroll-to-open = true;
 
     # Replaces the whole Dock on every switch; apps dragged in by hand are
     # removed again. Finder and Trash are always there.
