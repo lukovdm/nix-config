@@ -116,7 +116,39 @@
     masApps = { };
   };
 
+  # Menu bar items shown/hidden in System Settings → Menu Bar. macOS 27 stores
+  # these per host (ByHost/…<hardware UUID>.plist) with values nix-darwin's
+  # controlcenter options (18/24) don't match, so write them as macOS does:
+  # 2 = shown, 8 = hidden.
+  system.activationScripts.postActivation.text = ''
+    asluko() { launchctl asuser "$(id -u -- luko)" sudo --user=luko -- "$@"; }
+    asluko defaults -currentHost write com.apple.controlcenter Bluetooth -int 2
+    asluko defaults -currentHost write com.apple.controlcenter Siri -int 8
+    asluko defaults -currentHost write com.apple.controlcenter Spotlight -int 8
+    asluko defaults -currentHost write com.apple.controlcenter Weather -int 8
+    asluko defaults -currentHost write com.apple.Spotlight MenuItemHidden -bool true
+    asluko killall ControlCenter 2>/dev/null || true
+  '';
+
   system.defaults = {
+    NSGlobalDomain.AppleInterfaceStyle = "Dark";
+
+    # Menu bar clock: time only, no weekday or date.
+    menuExtraClock = {
+      IsAnalog = false;
+      Show24Hour = true;
+      ShowAMPM = false;
+      ShowDayOfWeek = false;
+      ShowDate = 0; # 0 = when space allows, 1 = always, 2 = never
+      ShowSeconds = false;
+    };
+
+    # Desktop & Dock → Windows
+    WindowManager = {
+      HideDesktop = true; # hide desktop icons
+      EnableTiledWindowMargins = false;
+    };
+
     dock.autohide = true;
     dock.show-recents = false;
     dock.mru-spaces = false;
