@@ -29,6 +29,7 @@
 
         "git.autofetch" = true;
         "git.confirmSync" = false;
+        "git.enableSmartCommit" = true;
 
         # Built-in Copilot chat off; Claude Code in the panel instead.
         "chat.disableAIFeatures" = true;
