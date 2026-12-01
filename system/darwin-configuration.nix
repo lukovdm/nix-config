@@ -95,6 +95,7 @@
       "zen"
       "spotify"
       "obsidian"
+      "zotero"
 
       # Chat
       "signal"
