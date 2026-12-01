@@ -34,6 +34,7 @@
         # Built-in Copilot chat off; Claude Code in the panel instead.
         "chat.disableAIFeatures" = true;
         "claudeCode.preferredLocation" = "panel";
+        "claudeCode.hideOnboarding" = true;
 
         "nix.enableLanguageServer" = true;
         "nix.serverPath" = "nixd";
