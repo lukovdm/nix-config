@@ -12,4 +12,9 @@
     packages = with pkgs; [
     ];
   };
+
+  # On macOS (stateVersion >= 26.05) home-manager uses the system `man`
+  # (programs.man.package = null), so the apropos cache the fish module
+  # enables can't be built; turn it off to silence the warning.
+  programs.man.generateCaches = false;
 }
