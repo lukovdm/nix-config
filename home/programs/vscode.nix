@@ -48,6 +48,9 @@
         "terminal.integrated.defaultProfile.osx" = "fish";
         "terminal.integrated.defaultProfile.linux" = "fish";
 
+        # Save when the editor loses focus (another tab, the terminal, a panel).
+        "files.autoSave" = "onFocusChange";
+
         "git.autofetch" = true;
         "git.confirmSync" = false;
         "git.enableSmartCommit" = true;

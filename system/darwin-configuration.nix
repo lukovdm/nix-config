@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, ... }:
+{ config, pkgs, lib, inputs, ... }:
 {
   imports = [
     ./modules/stats.nix
@@ -132,6 +132,17 @@
     asluko defaults -currentHost write com.apple.controlcenter Weather -int 8
     asluko defaults -currentHost write com.apple.Spotlight MenuItemHidden -bool true
     asluko killall ControlCenter 2>/dev/null || true
+
+    # Option+1…9 → switch to desktop 1…9 (System Settings → Keyboard → Keyboard
+    # Shortcuts → Mission Control). Symbolic hotkey ids 118–126; parameters are
+    # (ASCII char, virtual key code, modifier mask; 524288 = Option; Control would be 262144, Command 1048576).
+    # -dict-add merges, leaving other customised shortcuts alone.
+    ${lib.concatImapStringsSep "\n" (i: keyCode: ''
+      asluko defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add ${toString (117 + i)} \
+        "<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>${toString (48 + i)}</integer><integer>${toString keyCode}</integer><integer>524288</integer></array><key>type</key><string>standard</string></dict></dict>"''
+    ) [ 18 19 20 21 23 22 26 28 25 ]}
+    # Apply without logging out.
+    asluko /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
   '';
 
   system.defaults = {
