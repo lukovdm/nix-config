@@ -18,7 +18,23 @@
       extensions = [
         pkgs.vscode-extensions.jnoortheen.nix-ide
         pkgs.unstable.vscode-extensions.anthropic.claude-code
-      ];
+        # Loads a project's .envrc / flake devShell into VS Code, so clangd,
+        # CMake and Python see the Nix shell's tools and variables.
+        pkgs.unstable.vscode-extensions.mkhl.direnv
+      ]
+      # C++
+      ++ (with pkgs.unstable.vscode-extensions; [
+        llvm-vs-code-extensions.vscode-clangd # uses the clangd on PATH (from direnv)
+        ms-vscode.cmake-tools
+        vadimcn.vscode-lldb
+      ])
+      # Python
+      ++ (with pkgs.unstable.vscode-extensions; [
+        ms-python.python
+        ms-python.vscode-pylance
+        ms-python.black-formatter
+        ms-toolsai.jupyter
+      ]);
 
       userSettings = {
         # Integrated terminal runs fish (system fish exists on both hosts).
