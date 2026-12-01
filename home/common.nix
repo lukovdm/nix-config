@@ -19,6 +19,9 @@
       ffmpeg
       nodejs # includes npm
       python3
+
+      # LaTeX: scheme-full (every TeX Live package), incl. latexmk, biber.
+      unstable.texliveFull
       github-copilot-cli
       unstable.claude-code
 
@@ -44,6 +47,8 @@
       user.email = "git@luko.dev";
       init.defaultBranch = "main";
     };
+    # Global ignores (~/.config/git/ignore), for every repo.
+    ignores = [ ".DS_Store" ];
   };
 
   programs.gh = {

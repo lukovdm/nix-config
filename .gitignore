@@ -1,2 +1,4 @@
 result
 secrets/*.crt
+# macOS Finder metadata
+.DS_Store

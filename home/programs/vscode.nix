@@ -34,6 +34,11 @@
         ms-python.vscode-pylance
         ms-python.black-formatter
         ms-toolsai.jupyter
+      ])
+      # LaTeX (compiles with latexmk from texliveFull in common.nix)
+      ++ (with pkgs.unstable.vscode-extensions; [
+        james-yu.latex-workshop
+        tecosaur.latex-utilities
       ]);
 
       userSettings = {

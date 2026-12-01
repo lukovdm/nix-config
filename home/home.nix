@@ -1,9 +1,5 @@
 { config, pkgs, lib, ... }:
 let
-  # texlive.combine is deprecated (removed in 27.05); texliveFull is the
-  # scheme-full environment.
-  tex = pkgs.unstable.texliveFull;
-
   pycharm = pkgs.unstable.jetbrains.pycharm.overrideAttrs
     (attrs: {
       buildInputs = (attrs.buildInputs or [ ]) ++ (with pkgs; [
@@ -119,7 +115,6 @@ in
       pycharm
       webstorm
       clion
-      tex
       autokey
       pkgs.unstable.netlogo
       android-studio
