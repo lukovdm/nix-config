@@ -102,6 +102,8 @@
       "slack"
       "mattermost"
       "zulip"
+      "microsoft-outlook"
+      "microsoft-teams"
     ];
 
     brews = [ ];
