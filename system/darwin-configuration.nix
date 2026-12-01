@@ -122,17 +122,18 @@
     dock.persistent-apps = [
       "/Applications/Zen.app"
       "/Applications/Microsoft Outlook.app"
+      "/Applications/Claude.app"
+      { spacer.small = true; }
+      "/Applications/Visual Studio Code.app"
+      "/System/Applications/Utilities/Terminal.app"
+      "/Applications/Obsidian.app"
+      "/Applications/Zotero.app"
       { spacer.small = true; }
       "/Applications/Microsoft Teams.app"
       "/Applications/Slack.app"
       "/Applications/Mattermost.app"
       "/Applications/Zulip.app"
       "/Applications/Signal.app"
-      { spacer.small = true; }
-      "/Applications/Visual Studio Code.app"
-      "/System/Applications/Utilities/Terminal.app"
-      "/Applications/Obsidian.app"
-      "/Applications/Zotero.app"
       { spacer.small = true; }
       "/Applications/Spotify.app"
       "/System/Applications/System Settings.app"
