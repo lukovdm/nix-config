@@ -29,8 +29,6 @@ in
     enable = true;
 
     functions = {
-      fish_prompt = custom.prompt;
-
       gitignore = "curl -sL https://www.gitignore.io/api/$argv";
 
       haskellEnv = "nix-shell -p \"haskellPackages.ghcWithPackages (pkgs: with pkgs; [ $argv ])\"";
@@ -64,9 +62,7 @@ in
     };
 
     interactiveShellInit = ''
-      eval (direnv hook fish)
       any-nix-shell fish --info-right | source
-      fenv source "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh" > /dev/null
     '';
 
     shellInit = fishConfig;

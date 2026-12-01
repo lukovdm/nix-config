@@ -47,9 +47,11 @@
 
   security.pam.services.sudo_local.touchIdAuth = true;
 
-  # Puts fish in /etc/shells; switch to it once with
+  # programs.fish alone doesn't add fish to /etc/shells on nix-darwin;
+  # environment.shells does. Switch to it once with
   #   chsh -s /run/current-system/sw/bin/fish
   programs.fish.enable = true;
+  environment.shells = [ pkgs.fish ];
 
   environment.systemPackages = with pkgs; [
     vim
