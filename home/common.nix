@@ -41,7 +41,7 @@
     enable = true;
     settings = {
       user.name = "Luko van der Maas";
-      user.email = "me@luko.dev";
+      user.email = "git@luko.dev";
       init.defaultBranch = "main";
     };
   };
