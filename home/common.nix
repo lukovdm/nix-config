@@ -6,6 +6,7 @@
   imports = [
     ./programs/fish
     ./programs/vscode.nix
+    ./programs/ssh.nix
   ];
 
   home = {
