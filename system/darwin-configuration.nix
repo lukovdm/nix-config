@@ -145,6 +145,17 @@
     asluko /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
   '';
 
+  # Global hotkeys. skhd needs Accessibility access (System Settings →
+  # Privacy & Security → Accessibility); its store path changes when skhd is
+  # updated, so re-allow it if the hotkey stops working after an update.
+  services.skhd = {
+    enable = true;
+    skhdConfig = ''
+      # Ctrl+Cmd+T: new Terminal window
+      ctrl + cmd - t : osascript -e 'tell application "Terminal" to do script ""' -e 'tell application "Terminal" to activate'
+    '';
+  };
+
   system.defaults = {
     NSGlobalDomain.AppleInterfaceStyle = "Dark";
 
@@ -159,9 +170,11 @@
     };
 
     # Desktop & Dock → Windows
-    # Turns off "Displays have separate Spaces": one desktop spans every
-    # screen, so Option+N switches all screens together. Needs a logout.
-    spaces.spans-displays = true;
+    # Keep "Displays have separate Spaces" on (each screen has its own
+    # desktops). Spanning all screens (true) caused ghost windows with three
+    # displays: shown on the wrong desktop, unclickable in Mission Control.
+    # Changing this needs a logout.
+    spaces.spans-displays = false;
 
     WindowManager = {
       HideDesktop = true; # hide desktop icons
@@ -169,6 +182,14 @@
     };
 
     dock.autohide = true;
+    dock.tilesize = 51;
+
+    # Hot corners: 1 off, 2 Mission Control, 3 app windows, 4 desktop,
+    # 5 screen saver, 10 display sleep, 11 Launchpad, 12 Notification
+    # Center, 13 lock screen, 14 Quick Note.
+    dock.wvous-tl-corner = 2;
+    dock.wvous-tr-corner = 13;
+    dock.wvous-bl-corner = 3;
     dock.show-recents = false;
     dock.mru-spaces = false;
     dock.scroll-to-open = true;
