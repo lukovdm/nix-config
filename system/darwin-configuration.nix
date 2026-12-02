@@ -57,6 +57,18 @@
   programs.fish.enable = true;
   environment.shells = [ pkgs.fish ];
 
+  # nix-darwin only sets PATH when __NIX_DARWIN_SET_ENVIRONMENT_DONE is unset.
+  # Terminal can inherit that flag (e.g. when launched by the skhd hotkey)
+  # while `login` resets PATH to /usr/bin:/bin:…, so the shell missed brew
+  # and the home-manager tools. Redo the setup when the Nix paths are gone.
+  programs.fish.shellInit = ''
+    if not contains -- /run/current-system/sw/bin $PATH
+      set -p fish_function_path ${pkgs.fishPlugins.foreign-env}/share/fish/vendor_functions.d
+      fenv source ${config.system.build.setEnvironment} > /dev/null
+      set -e fish_function_path[1]
+    end
+  '';
+
   environment.systemPackages = with pkgs; [
     vim
     git
@@ -103,6 +115,7 @@
       "obsidian"
       "zotero"
       "tailscale-app" # standalone app; approve its network extension on first run
+      "steam"
 
       # Chat
       "signal"
