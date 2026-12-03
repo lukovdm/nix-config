@@ -2,6 +2,7 @@
 {
   imports = [
     ./modules/stats.nix
+    ./modules/backup-darwin.nix
   ];
 
   system.stateVersion = 6;
