@@ -11,13 +11,13 @@
     ./modules/assist.nix
     ./modules/photos.nix
     ./modules/sunshine.nix
-    ./modules/bbg-mm.nix
+    # ./modules/bbg-mm.nix # disabled, see outputs/system-conf.nix
     ./modules/homepage.nix
     # ./modules/webcam.nix
     ./modules/vpn.nix
     # ./modules/nginx.nix
     # ./modules/mattermost.nix
-    ./modules/aimc.nix
+    # ./modules/aimc.nix # disabled, see outputs/system-conf.nix
     ./modules/borg-server.nix
     # ./modules/pocketid.nix
   ];

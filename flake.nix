@@ -17,10 +17,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    bbg-mm = {
-      url = "github:lukovdm/bbg_mm";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # bbg-mm = {
+    #   url = "github:lukovdm/bbg_mm";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
@@ -33,10 +33,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    aimc = {
-      url = "github:lukovdm/AIMC";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
+    # aimc = {
+    #   url = "github:lukovdm/AIMC";
+    #   inputs.nixpkgs.follows = "nixpkgs-unstable";
+    # };
 
     niri = {
       url = "github:sodiboo/niri-flake";

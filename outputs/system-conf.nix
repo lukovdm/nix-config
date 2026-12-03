@@ -108,8 +108,10 @@ in
     specialArgs = { inherit inputs; };
     modules = [
       inputs.agenix.nixosModules.default
-      inputs.bbg-mm.nixosModules.bgg-mm
-      inputs.aimc.nixosModules.default
+      # Disabled (not working currently); re-enable with the inputs in flake.nix
+      # and the imports in server-configuration.nix.
+      # inputs.bbg-mm.nixosModules.bgg-mm
+      # inputs.aimc.nixosModules.default
       ../system/server-configuration.nix
       ../system/hardware-configurations/krypton.nix
     ];
