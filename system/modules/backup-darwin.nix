@@ -102,6 +102,18 @@ let
 
     echo "=== $(date) ==="
 
+    # Right after wake, Wi-Fi/Tailscale may not be up yet: wait up to
+    # 10 minutes for krypton's SSH port before giving up until tomorrow.
+    tries=0
+    until /usr/bin/nc -z -G 5 krypton 22 >/dev/null 2>&1; do
+      tries=$((tries + 1))
+      if [ $tries -ge 20 ]; then
+        echo "krypton unreachable (Tailscale off or offline?), skipping"
+        exit 1
+      fi
+      sleep 30
+    done
+
     # First run: create the repo (unencrypted, like barium's).
     borg info >/dev/null 2>&1 || borg init --encryption=none || exit 1
 
