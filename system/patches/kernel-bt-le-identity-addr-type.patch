@@ -1,0 +1,24 @@
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -5747,6 +5747,21 @@
+ 	if (irk) {
+ 		bacpy(&conn->dst, &irk->bdaddr);
+ 		conn->dst_type = irk->addr_type;
++	} else if (conn->dst_type == ADDR_LE_DEV_RANDOM) {
++		/* Some controllers (seen on Intel AX2xx/BE2xx) resolve the peer
++		 * RPA via the resolving list but then report the *identity*
++		 * address with peer address type 0x01 (Random) instead of 0x02
++		 * (Public Identity). The address is then neither a valid RPA nor
++		 * matches the stored LE Public device, so keys and the bluetoothd
++		 * device object are never found. If it exactly matches a known
++		 * public identity address, treat it as that identity.
++		 */
++		irk = hci_find_irk_by_addr(hdev, &conn->dst, ADDR_LE_DEV_PUBLIC);
++		if (irk) {
++			bt_dev_warn(hdev, "peer %pMR reported as random, using public identity",
++				    &conn->dst);
++			conn->dst_type = ADDR_LE_DEV_PUBLIC;
++		}
+ 	}
+ 
+ 	conn->dst_type = ev_bdaddr_type(hdev, conn->dst_type, NULL);

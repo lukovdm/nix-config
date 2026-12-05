@@ -10,6 +10,7 @@
     ./modules/backup.nix
     ./modules/desktop-kde.nix
     ./modules/stylix.nix
+    ./modules/bluetooth-le-identity-fix.nix
   ];
 
   hardware.graphics.enable = true;
