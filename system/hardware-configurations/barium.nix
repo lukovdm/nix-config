@@ -69,6 +69,18 @@
   systemd.services.NetworkManager-wait-online.enable = false;
 
   powerManagement.enable = true;
+  # The PixArt touchpad sometimes comes back from S3 in legacy mouse mode:
+  # the cursor moves but clicks/taps are dead until the next suspend cycle.
+  # Rebinding the i2c-hid driver re-initialises it into precision-touchpad mode.
+  powerManagement.resumeCommands = ''
+    tp=i2c-PIXA3854:00
+    drv=/sys/bus/i2c/drivers/i2c_hid_acpi
+    if [ -e "$drv/$tp" ]; then
+      echo "$tp" > "$drv/unbind"
+      sleep 0.2
+      echo "$tp" > "$drv/bind"
+    fi
+  '';
   # cpuFreqGovernor is managed by TLP below
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
