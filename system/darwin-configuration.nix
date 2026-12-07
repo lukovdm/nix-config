@@ -117,6 +117,7 @@
       "zotero"
       "tailscale-app" # standalone app; approve its network extension on first run
       "steam"
+      "upscayl"
 
       # Chat
       "signal"
