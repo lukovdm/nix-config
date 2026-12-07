@@ -489,10 +489,10 @@
       kdeglobals."KFileDialog Settings"."Show Preview" = false;
       kdeglobals."KFileDialog Settings"."Show Speedbar" = true;
       kdeglobals."KFileDialog Settings"."Show hidden files" = false;
-      kdeglobals."KFileDialog Settings"."Sort by" = "Date";
+      kdeglobals."KFileDialog Settings"."Sort by" = { value = "Date"; immutable = true; };
       kdeglobals."KFileDialog Settings"."Sort directories first" = false;
       kdeglobals."KFileDialog Settings"."Sort hidden files last" = false;
-      kdeglobals."KFileDialog Settings"."Sort reversed" = true;
+      kdeglobals."KFileDialog Settings"."Sort reversed" = { value = false; immutable = true; }; # for date sort, reversed=true means oldest first
       kdeglobals."KFileDialog Settings"."Speedbar Width" = 123;
       kdeglobals."KFileDialog Settings"."View Style" = "DetailTree";
       kdeglobals.KScreen.ScaleFactor = 1.25;
