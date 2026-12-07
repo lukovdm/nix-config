@@ -34,7 +34,9 @@ let
   # Both repos: every archive from the last day, then 7 daily, 4 weekly and
   # all monthly ones (-1 = unlimited).
   retention = { within = "1d"; daily = 7; weekly = 4; monthly = -1; };
-  keepArgs = lib.concatStringsSep " " (lib.mapAttrsToList (k: v: "--keep-${k} ${toString v}") retention);
+  # borg spells "no limit" -1, restic "unlimited".
+  keepArgs = unlimited: lib.concatStringsSep " " (lib.mapAttrsToList
+    (k: v: "--keep-${k} ${if v == -1 then unlimited else toString v}") retention);
 
   # Absolute paths to skip.
   excludes = [
@@ -173,7 +175,7 @@ let
     # 0 = ok, 1 = warnings (e.g. a file vanished mid-backup), 2 = error.
     [ $status -ge 2 ] && exit $status
 
-    borg prune --list --glob-archives 'argon-*' ${keepArgs}
+    borg prune --list --glob-archives 'argon-*' ${keepArgs "-1"}
     borg compact
     exit $status
   '';
@@ -220,7 +222,7 @@ let
     # 0 = ok, 3 = snapshot made but some files unreadable, else error.
     [ $status -ne 0 ] && [ $status -ne 3 ] && exit $status
 
-    restic forget --host argon --prune ${keepArgs}
+    restic forget --host argon --prune ${keepArgs "unlimited"}
     exit $status
   '';
 in
