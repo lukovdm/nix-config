@@ -23,6 +23,11 @@ let
   barium  = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHdKyNAn7ZvlDxcnAw9nBhjGAKzkNL5WllvjnJ7w2GfJ barium@luko.dev";
   krypton = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBzRcGZDlGRceEt3NwXdtfEpiXWWocC3t6U3XSx8ToKz";
 
+  # argon (MacBook, nix-darwin): host key, and luko's key there for editing
+  # argon's secrets on argon itself.
+  argon      = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDkbkAenRhMpzTt/I15PCKM9437kfQKR7Ef8T8M89Uom";
+  luko-argon = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPtJAiN7pGERo9hy18rDX1JlLKv79DzNU2g5yUQNusL9";
+
   # --- Your personal SSH public key (for editing secrets) ---
   # Run: cat ~/.ssh/id_ed25519.pub   (or whichever key you use)
   luko = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHdKyNAn7ZvlDxcnAw9nBhjGAKzkNL5WllvjnJ7w2GfJ barium@luko.dev";
@@ -89,4 +94,13 @@ in
   #   ANTHROPIC_API_KEY=sk-ant-...
   # Create it with: nix run github:ryantm/agenix -- -e secrets/aimc-env.age
   "aimc-env.age".publicKeys = [ krypton luko ];
+
+  # SURFdrive backup of argon (restic over rclone WebDAV), see
+  # system/modules/backup-darwin.nix. Env format:
+  #   SURFDRIVE_USER=<WebDAV user name from SURFdrive's settings>
+  #   SURFDRIVE_PASS=<WebDAV password generated there>
+  #   RESTIC_PASSWORD=<long random password; also keep it in 1Password>
+  # Create it on argon, from inside secrets/, with:
+  #   nix run github:ryantm/agenix -- -e surfdrive-backup.age -i ~/.ssh/id_ed25519
+  "surfdrive-backup.age".publicKeys = [ argon luko-argon luko ];
 }
