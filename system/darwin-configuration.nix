@@ -118,6 +118,9 @@
       "tailscale-app" # standalone app; approve its network extension on first run
       "steam"
       "upscayl"
+      # For agents: runs headless (--headless); Playwright MCP,
+      # chrome-devtools-mcp and Puppeteer find it by default.
+      "google-chrome"
 
       # Chat
       "signal"
@@ -126,6 +129,7 @@
       "zulip"
       "microsoft-outlook"
       "microsoft-teams"
+      "zoom"
     ];
 
     brews = [ ];
@@ -239,5 +243,15 @@
     NSGlobalDomain.AppleShowAllExtensions = true;
     # Disable "natural" scrolling (trackpad and mouse share this setting).
     NSGlobalDomain."com.apple.swipescrolldirection" = false;
+
+    # System Settings → Keyboard → Text Input → Edit…
+    NSGlobalDomain = {
+      NSAutomaticCapitalizationEnabled = true;
+      NSAutomaticSpellingCorrectionEnabled = true;
+      NSAutomaticInlinePredictionEnabled = false; # inline predictive text
+      NSAutomaticPeriodSubstitutionEnabled = false; # double space → period
+      NSAutomaticQuoteSubstitutionEnabled = false; # smart quotes
+      NSAutomaticDashSubstitutionEnabled = false; # smart dashes
+    };
   };
 }

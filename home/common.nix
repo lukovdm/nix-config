@@ -36,6 +36,25 @@
     ];
   };
 
+  # Claude Code settings (CLI and the VS Code extension both read
+  # ~/.claude/settings.json). Merged in rather than linked: Claude Code writes
+  # to the file itself, and it holds secrets that must stay out of the store.
+  home.activation.claudeCodeSettings =
+    let
+      settings = builtins.toJSON {
+        promptSuggestionEnabled = false; # no suggested next prompt
+        remoteControlAtStartup = true; # always enable Remote Control
+      };
+    in
+    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      f="$HOME/.claude/settings.json"
+      run mkdir -p "$HOME/.claude"
+      [ -s "$f" ] || echo '{}' > "$f"
+      tmp=$(mktemp)
+      ${pkgs.jq}/bin/jq --argjson s ${lib.escapeShellArg settings} '. * $s' "$f" > "$tmp" \
+        && run mv "$tmp" "$f" || rm -f "$tmp"
+    '';
+
   programs.fzf = {
     enable = true;
     enableFishIntegration = true;
